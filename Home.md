@@ -8,16 +8,16 @@ The ides behind the project is following: the app should read a configuration fi
 
 Here is  the snippet for  for main flow
 
-  for {
-    forkDir <- ZIO(Files.createTempDirectory(s"repos-${repo.owner}-${repo.name}"))
-    _ <- putStrLn(s"Forking in: ${forkDir.toAbsolutePath}")
-    repoPath = forkDir.resolve(repo.name)
-    _ <- GithubClient.cloneRepo(repo, forkDir)
-    forkData = ForkData(repo, repoPath)
-    updatedDeps <- ThirdPartyDepsAnalyzer.findLatest(forkData)
-    unusedDeps <- UnusedDepsAnalyser.findUnused(forkData)
-    _ <- ResultNotifier.notify(forkData.forkDir, updatedDeps,  unusedDeps)
-  } yield ()
+    for {
+      forkDir <- ZIO(Files.createTempDirectory(s"repos-${repo.owner}-${repo.name}"))
+      _ <- putStrLn(s"Forking in: ${forkDir.toAbsolutePath}")
+      repoPath = forkDir.resolve(repo.name)
+      _ <- GithubClient.cloneRepo(repo, forkDir)
+      forkData = ForkData(repo, repoPath)
+      updatedDeps <- ThirdPartyDepsAnalyzer.findLatest(forkData)
+      unusedDeps <- UnusedDepsAnalyser.findUnused(forkData)
+      _ <- ResultNotifier.notify(forkData.forkDir, updatedDeps,  unusedDeps)
+    } yield ()
 
 And here is the diagram of application dependencies:
 
